@@ -2,6 +2,7 @@ import math
 
 from maya import cmds
 from maya import OpenMayaUI as omui
+from shiboken6 import wrapInstance
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QDialog,
@@ -13,7 +14,6 @@ from PySide6.QtWidgets import (
     QLabel,
     QPushButton,
 )
-from shiboken6 import wrapInstance
 
 
 def maya_main_window():
