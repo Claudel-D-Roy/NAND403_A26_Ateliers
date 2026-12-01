@@ -13,23 +13,22 @@ NODE = "task_presets_node"
 ATTRIBUTE = "task_presets"
 
 def load_tasks():
-    if cmds.objExists(NODE):
-        presets_string = cmds.getAttr(f"{NODE}.{ATTRIBUTE}")
+    if cmds.objExists(NODE) and cmds.objExists(f"{NODE}.{ATTRIBUTE}"):
+        tasks_string = cmds.getAttr(f"{NODE}.{ATTRIBUTE}")
         try:
-            tasks_array = json.loads(presets_string)
-            return tasks_array
-        except:
-            print(f"invalid json : {presets_string}")
+            return json.loads(tasks_string)
+        except (TypeError, ValueError):
+            print(f"invalid json : {tasks_string}")
     return list(TASKS)
 
 def save_tasks(tasks):
     if not cmds.objExists(NODE):
         cmds.createNode("network", name=NODE, shared=True)
+    if not cmds.objExists(f"{NODE}.{ATTRIBUTE}"):
         cmds.addAttr(NODE, longName=ATTRIBUTE, dataType="string")
-    
-    
-    TASKS.clear()
-    TASKS.extend(tasks)
+
+    tasks_string = json.dumps(tasks)
+    cmds.setAttr(f"{NODE}.{ATTRIBUTE}", tasks_string, type="string")
 
 def maya_main_window():
     pointer = omui.MQtUtil.mainWindow()
